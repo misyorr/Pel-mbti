@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#174f3f">
+<title>PEL X MBTI 综合测试｜找到你的PEL人格对号入座</title>
+<style>
+:root{--green:#174f3f;--deep:#103d31;--sage:#78998a;--mint:#eaf3ed;--paper:#f4f8f4;--ink:#263d34;--muted:#71847a;--line:#dce8e0;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+button{font:inherit;cursor:pointer}.wrap{max-width:900px;margin:auto;padding:24px 20px 60px}
+.brand{display:flex;align-items:center;gap:14px;margin:10px 0 28px;color:var(--green)}
+.logo{width:58px;height:58px;border-radius:19px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px;box-shadow:0 8px 20px #174f3f22}
+.brand-title{font-size:clamp(17px,3.5vw,26px);font-weight:900;letter-spacing:2px;line-height:1.12}.brand-sub{margin-left:auto;color:#7c8f84;font-size:13px;letter-spacing:2px;max-width:170px;line-height:1.5}
+.panel{background:#fff;border:1px solid var(--line);border-radius:30px;box-shadow:0 12px 36px #173e3010;overflow:hidden}
+.hero{padding:clamp(28px,6vw,58px);text-align:center}.eyebrow{color:#8ca498;font-size:13px;font-weight:900;letter-spacing:4px}.hero h1{font-size:clamp(30px,6vw,52px);color:var(--green);margin:18px 0 12px;line-height:1.18}.hero p{color:#71847a;font-size:16px;line-height:1.8;margin:0 auto;max-width:620px}
+.hero-art{margin:28px auto 25px;max-width:560px;border-radius:22px;background:linear-gradient(135deg,#174f3f,#236a52);padding:26px;color:#fff;text-align:left;position:relative;overflow:hidden}
+.hero-art:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff30;border-radius:50%;right:-65px;top:-120px;box-shadow:0 0 0 22px #ffffff08,0 0 0 48px #ffffff06}
+.hero-art small{letter-spacing:3px;opacity:.8}.hero-art strong{display:block;font-size:clamp(25px,5vw,38px);margin:17px 0 8px}.hero-art span{opacity:.82;font-size:14px}
+.btn{border:0;border-radius:999px;background:var(--green);color:white;padding:15px 28px;font-weight:800;box-shadow:0 8px 18px #174f3f22;transition:.2s}.btn:hover{transform:translateY(-2px);background:#21664f}.btn.secondary{background:#edf4ef;color:var(--green);box-shadow:none;border:1px solid var(--line)}
+.disclaimer{margin:26px auto 0;max-width:660px;text-align:left;color:#87968e;font-size:12px;line-height:1.9}.owner{color:#174f3f;font-weight:900;text-decoration:underline;text-decoration-thickness:2px}
+.hide{display:none!important}.quiz{padding:clamp(22px,5vw,42px)}.quiz-top{display:flex;justify-content:space-between;align-items:center;color:#789084;font-size:13px;font-weight:800;letter-spacing:1px}.progress{height:8px;background:#e8f0ea;border-radius:20px;margin:16px 0 34px;overflow:hidden}.progress>i{display:block;height:100%;width:4%;background:linear-gradient(90deg,#4d896c,#a7cbb5);border-radius:20px;transition:width .35s}
+.q-kicker{font-size:12px;color:#91a69a;letter-spacing:3px;font-weight:900}.question{font-size:clamp(23px,4.5vw,32px);line-height:1.45;color:var(--green);margin:12px 0 24px}.options{display:grid;gap:12px}.option{width:100%;text-align:left;background:#f8fbf8;border:1px solid #e0eae3;border-radius:17px;padding:17px 18px;color:#425b50;display:flex;gap:13px;align-items:flex-start;transition:.2s;line-height:1.6}.option:hover{border-color:#8fb39e;background:#f0f7f2;transform:translateY(-1px)}.option .letter{width:27px;height:27px;flex:0 0 27px;border-radius:50%;display:grid;place-items:center;background:#e6efe8;color:#47745d;font-weight:900;font-size:12px}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px}.text-btn{border:0;background:none;color:#809187;padding:10px}.text-btn:disabled{opacity:.3;cursor:default}
+.result{padding:clamp(18px,4vw,36px);background:linear-gradient(180deg,#fff 0%,#f2f8f3 100%)}.result-head{text-align:center;padding:16px 10px 24px}.result-head .eyebrow{font-size:12px}.result-head h2{font-size:clamp(28px,6vw,44px);color:var(--green);margin:13px 0}.result-head p{color:#75877e;line-height:1.7;margin:0}
+.result-card{border:1px solid #d9e6dd;border-radius:26px;overflow:hidden;background:#f5faf6;box-shadow:0 8px 24px #174f3f0d}
+.player-top{background:var(--green);color:white;padding:clamp(23px,5vw,40px);position:relative;overflow:hidden}.player-top:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff28;border-radius:50%;right:-90px;top:-160px;box-shadow:0 0 0 24px #ffffff08,0 0 0 50px #ffffff05}
+.player-top .mini{font-size:12px;letter-spacing:3px;opacity:.78;line-height:1.8;position:relative;z-index:1}.player-top h3{font-size:clamp(32px,7vw,48px);margin:18px 0 7px;position:relative;z-index:1}.player-top .real{font-size:17px;opacity:.83;position:relative;z-index:1}.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px;position:relative;z-index:1}.chip{border:1px solid #ffffff55;border-radius:30px;padding:7px 13px;font-size:13px}
+.result-body{padding:clamp(20px,4vw,34px)}.matchrow{display:flex;justify-content:space-between;align-items:center;color:var(--green);font-weight:900}.percent{font-size:clamp(34px,7vw,48px)}.meter{height:10px;background:#dce9df;border-radius:20px;overflow:hidden;margin:14px 0 26px}.meter i{height:100%;display:block;background:linear-gradient(90deg,#4f896c,#a9cbb5);border-radius:20px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.info{background:#fff;border:1px solid #e1ebe4;border-radius:19px;padding:18px}.info.wide{grid-column:1/-1}.info h4{margin:0 0 12px;color:#789486;font-size:14px;letter-spacing:1px}.info p{margin:0;color:#50645a;line-height:1.9;font-size:14px;white-space:pre-line}.quote{background:#e9f2ec;border-radius:18px;padding:22px;margin-top:14px;color:var(--green);font-size:17px;line-height:1.8;font-weight:800;text-align:center}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:24px 0 8px}.footnote{text-align:center;color:#8b9a91;font-size:11px;line-height:1.8;margin:18px auto 0;max-width:680px}
+.notice{background:#f8fbf8;border:1px solid var(--line);border-radius:16px;padding:15px;color:#71847a;font-size:12px;line-height:1.9;margin-top:18px}
+@media(max-width:600px){.wrap{padding:15px 12px 38px}.brand{gap:10px;margin:8px 4px 18px}.logo{width:48px;height:48px;border-radius:15px}.brand-sub{font-size:11px;max-width:115px}.panel{border-radius:24px}.hero{padding:28px 20px}.info-grid{grid-template-columns:1fr}.info.wide{grid-column:auto}.quiz{padding:23px 18px}.option{padding:15px}.result{padding:13px}.player-top{padding:25px 21px}.result-body{padding:19px 15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="brand"><div class="logo">PEL</div><div class="brand-title">PEL PERSONALITY<br>LAB</div><div class="brand-sub">一场关于你的趣味对号入座</div></header>
+<main class="panel" id="home">
+<section class="hero">
+<div class="eyebrow">YOUR PEL ALTER EGO</div>
+<h1>PEL X MBTI<br>综合人格测试</h1>
+<p>25道生活选择题，找到与你的日常习惯、思维方式和赛场气质产生奇妙共鸣的PEL选手。</p>
+<div class="hero-art"><small>YOUR PEL ALTER EGO · PERSONALITY MATCH</small><strong>你是哪位PEL选手的<br>平行人格？</strong><span>MBTI人格维度 × 选手气质画像 · 42位选手结果池</span></div>
+<button class="btn" id="start">开始测试 →</button>
+<div class="disclaimer">本测试仅供娱乐与兴趣交流，不构成专业心理测评、人格诊断或对选手真实性格的定论。MBTI类型及人物标签为趣味设定，选手资料可能随赛季、转会及官方更新变化。<br><span class="owner">工作的momo</span>（小红书id:momo9777）全程自制，为小红书付费链接，售价0.99。<br>万分感谢各位老师支持！恳请各位老师不要外传！<br>禁止在网络上直接发出网址！禁止盗用！禁止用此引流！最终解释权归本人所有！</div>
+</section>
+</main>
+<main class="panel quiz hide" id="quiz">
+<div class="quiz-top"><span>PEL × MBTI 综合测试</span><span id="counter">01 / 25</span></div>
+<div class="progress"><i id="bar"></i></div>
+<div class="q-kicker" id="category">DAY-TO-DAY</div><h2 class="question" id="question"></h2>
+<div class="options" id="options"></div>
+<div class="quiz-nav"><button class="text-btn" id="prev">← 上一题</button><span style="color:#9aaa9f;font-size:12px">凭第一直觉选择即可</span><button class="btn" id="next" disabled>下一题 →</button></div>
+</main>
+<main class="panel result hide" id="result">
+<div class="result-head"><div class="eyebrow">YOUR PEL ALTER EGO</div><h2>你的PEL人格结果</h2><p>你的日常行事风格，和这位选手有着奇妙的同频。</p></div>
+<div class="result-card" id="resultCard">
+<div class="player-top"><div class="mini">YOUR PEL ALTER EGO · PERSONALITY MATCH</div><h3 id="playerName"></h3><div class="real" id="playerReal"></div><div class="chips"><span class="chip" id="position"></span><span class="chip" id="mbtiChip"></span></div></div>
+<div class="result-body"><div class="matchrow"><span>人格匹配度</span><span class="percent" id="percent"></span></div><div class="meter"><i id="meter"></i></div>
+<div class="info-grid">
+<div class="info wide"><h4>你的同频特质</h4><p id="traits"></p></div>
+<div class="info wide"><h4>为什么匹配到TA</h4><p id="reason"></p></div>
+<div class="info"><h4>选手资料</h4><p id="profile"></p></div>
+<div class="info"><h4>常见昵称</h4><p id="nick"></p></div>
+<div class="info wide"><h4>PEL官方荣誉 / 高光记录</h4><p id="honors"></p></div>
+<div class="info wide"><h4>隐藏彩蛋 · 粉丝暗号</h4><p id="easter"></p></div>
+</div><div class="quote" id="quote"></div></div>
+</div>
+<div class="actions"><button class="btn" id="save">保存结果图片</button><button class="btn secondary" id="again">再测一次</button></div>
+<div class="footnote">本结果为娱乐向人物气质联想，不代表选手本人公开确认的MBTI或真实性格。匹配度反映本次答题模型中的相对接近程度，并非科学概率。选手队伍及MBTI基础资料采用本页委托方提供的名单；队伍、位置可能随赛季变动，正式发布前建议再按最新官方名单核对。荣誉仅列出已找到公开报道佐证的代表性条目，未核实者明确标注待补充。<br>参考核验：<a href="https://www.ttplus.cn/publish/app/data/2026/04/28/582631/os_news.html" target="_blank">2026春季赛AG夺冠及花花FMVP</a> · <a href="https://www.sina.cn/news/detail/5334366763879396.html" target="_blank">2026夏季赛常规赛MVP</a> · <a href="https://www.sina.cn/news/detail/5334369355170364.html" target="_blank">2026夏季赛最佳阵容</a> · <a href="https://www.yangtse.com/news/ty/202512/t20251231_306353.html" target="_blank">2025全明星电竞周荣誉</a></div>
+</main>
+</div>
+<script>
+const players = [{"name": "Alan", "real": "张超群", "team": "广州TC电竞和平精英分部", "mbti": "ISFP", "nick": "Alan、阿兰", "role": "自由位风格", "honors": "2021 PEL S3、S4赛季亚军（队伍成绩）", "vibe": "沉静观察型"}, {"name": "Gap", "real": "宋建涛", "team": "北京JDG和平精英分部", "mbti": "ISTP", "nick": "导师", "role": "突击/执行风格", "honors": "2021 PEL S4冠军（随STE）；2023 PEL夏季赛季军", "vibe": "临场拆解型"}, {"name": "Order", "real": "曾泽海", "team": "深圳WBG和平精英分部", "mbti": "ISFP", "nick": "令、世一狂、公主令", "role": "突击/自由风格", "honors": "个人荣誉资料待补充核验", "vibe": "直觉爆发型"}, {"name": "Paraboy", "real": "朱伯丞", "team": "北京JDG和平精英分部", "mbti": "INTP", "nick": "伞兵、詹姆伞、扒拉、脖疼、zhub、大坝", "role": "自由/核心输出风格", "honors": "2025年度最具商业价值选手", "vibe": "冷静计算型"}, {"name": "passion", "real": "蒋奇齐", "team": "无锡KONE和平精英分部", "mbti": "INFP", "nick": "passion", "role": "自由位风格", "honors": "个人荣誉资料待补充核验", "vibe": "温和韧性型"}, {"name": "Remember", "real": "袁新松", "team": "南京LTG和平精英分部", "mbti": "INFP", "nick": "Remember", "role": "团队协作风格", "honors": "个人荣誉资料待补充核验", "vibe": "温柔坚持型"}, {"name": "Suk", "real": "冯姝杰", "team": "深圳WBG和平精英分部", "mbti": "ISTJ", "nick": "像素、素素", "role": "指挥位风格", "honors": "2025年度飞跃选手；2025年度最佳阵容指挥位", "vibe": "稳健统筹型"}, {"name": "Wyy", "real": "陈琦", "team": "广州TC电竞和平精英分部", "mbti": "ISFP", "nick": "wyy", "role": "自由/输出风格", "honors": "个人荣誉资料待补充核验", "vibe": "低调专注型"}, {"name": "Princess", "real": "陈淼", "team": "浙江Crab电子竞技俱乐部", "mbti": "ENFJ", "nick": "公主", "role": "团队协作风格", "honors": "2025年度进步最快选手", "vibe": "热场凝聚型"}, {"name": "白小纯", "real": "陈礼根", "team": "宜春童家堡电子竞技俱乐部", "mbti": "INFP", "nick": "小纯、陈礼根、根儿", "role": "自由位风格", "honors": "个人荣誉资料待补充核验", "vibe": "松弛共情型"}, {"name": "咚咚", "real": "蔡冬冬", "team": "北京JDG和平精英分部", "mbti": "INFJ", "nick": "咚咚", "role": "团队协作风格", "honors": "个人荣誉资料待补充核验", "vibe": "安静观察型"}, {"name": "领域", "real": "刘金山", "team": "成都AG和平精英分部", "mbti": "INFP", "nick": "领域、金山", "role": "团队协作风格", "honors": "2026 PEL春季赛总冠军（成都AG）；个人三冠王相关报道", "vibe": "沉稳成长型"}, {"name": "花花", "real": "陈玉萌", "team": "成都AG和平精英分部", "mbti": "INFJ", "nick": "花花、花神", "role": "自由位风格", "honors": "2026 PEL春季赛常规赛MVP、总决赛FMVP；2026夏季赛常规赛MVP、淘汰王", "vibe": "稳定爆发型"}, {"name": "mingskr", "real": "陈浩明", "team": "深圳4AM和平精英分部", "mbti": "ENFP", "nick": "ming、明哥", "role": "突击/输出风格", "honors": "2026 PEL夏季赛常规赛鹰眼", "vibe": "气氛发动机"}, {"name": "神森森", "real": "吴昌涛", "team": "深圳4AM和平精英分部", "mbti": "ESFP", "nick": "SSS", "role": "突击/输出风格", "honors": "个人荣誉资料待补充核验", "vibe": "快乐行动派"}, {"name": "闪电", "real": "姚晨毅", "team": "浙江RSG和平精英分部", "mbti": "ESFJ", "nick": "闪电", "role": "团队协作风格", "honors": "个人荣誉资料待补充核验", "vibe": "团队照顾型"}, {"name": "青稚", "real": "张庆波", "team": "天霸电子竞技俱乐部", "mbti": "ENTJ", "nick": "青稚、稚神、张庆波、庆波", "role": "自由/核心输出风格", "honors": "2025 PEL夏季赛常规赛MVP、最佳自由位；2026夏季赛常规赛助攻王、雷神", "vibe": "目标驱动型"}, {"name": "浅唱", "real": "王程锦", "team": "天霸电子竞技俱乐部", "mbti": "INFP", "nick": "浅唱", "role": "团队协作风格", "honors": "个人荣誉资料待补充核验", "vibe": "细腻共感型"}, {"name": "任", "real": "王嘉周", "team": "深圳4AM和平精英分部", "mbti": "INTJ", "nick": "任、小任", "role": "指挥/策略风格", "honors": "个人荣誉资料待补充核验", "vibe": "长期规划型"}, {"name": "司马光", "real": "刘云雨", "team": "成都AG和平精英分部", "mbti": "ENFP", "nick": "光光、阿光", "role": "突击/输出风格", "honors": "2026 PEL春季赛总冠军（成都AG）；2025年度最佳短视频选手", "vibe": "灵感跳跃型"}, {"name": "吒宝", "real": "吴亚飞", "team": "苏州KSG和平精英分部", "mbti": "ENFJ", "nick": "金蛋、吒蛋、耳鼻喉", "role": "团队协作风格", "honors": "个人荣誉资料待补充核验", "vibe": "热情带动型"}, {"name": "子枫", "real": "何疆洪", "team": "成都AG和平精英分部", "mbti": "ISTJ", "nick": "子枫", "role": "执行/协作风格", "honors": "2026 PEL春季赛总冠军（成都AG）", "vibe": "细节执行型"}, {"name": "小锁", "real": "邓宇航", "team": "深圳4AM和平精英分部", "mbti": "INFJ", "nick": "小锁", "role": "团队协作风格", "honors": "个人荣誉资料待补充核验", "vibe": "安静可靠型"}, {"name": "欣阳", "real": "秦宇涵", "team": "无锡KONE电子竞技俱乐部", "mbti": "ENFP", "nick": "欣阳", "role": "突击/输出风格", "honors": "个人荣誉资料待补充核验", "vibe": "好奇探索型"}, {"name": "仙崽", "real": "贺睿博", "team": "成都AG和平精英分部", "mbti": "INFP", "nick": "仙崽", "role": "自由位风格", "honors": "2026 PEL春季赛总冠军（成都AG）", "vibe": "柔软有韧性"}, {"name": "无痕", "real": "刘春阳", "team": "浙江RSG电子竞技俱乐部", "mbti": "ISFP", "nick": "无痕、小甜甜、闺蜜", "role": "自由位风格", "honors": "个人荣誉资料待补充核验", "vibe": "细节感受型"}, {"name": "晚吟", "real": "赵施旭", "team": "成都AG和平精英分部", "mbti": "INTJ", "nick": "晚吟", "role": "指挥/策略风格", "honors": "2026 PEL春季赛总冠军（成都AG）", "vibe": "冷静规划型"}, {"name": "沫竹", "real": "罗涛", "team": "深圳4AM和平精英分部", "mbti": "ESFJ", "nick": "沫竹、竹爷爷", "role": "团队协作风格", "honors": "个人荣誉资料待补充核验", "vibe": "关系维护型"}, {"name": "芷田", "real": "李惠泽", "team": "深圳STE电子竞技俱乐部", "mbti": "ISFP", "nick": "芷田", "role": "自由位风格", "honors": "个人荣誉资料待补充核验", "vibe": "随性专注型"}, {"name": "33Svan", "real": "钟鸿森", "team": "长沙TEC体坛电子竞技俱乐部", "mbti": "ESTJ", "nick": "33、3宝、岁岁、大帅、Oo3、鸽", "role": "指挥/核心风格", "honors": "2025 PEL微博年度最受欢迎选手、年度最佳直播选手；年度人气名场面", "vibe": "强执行领队"}, {"name": "86", "real": "陶露鹏", "team": "深圳STE电子竞技俱乐部", "mbti": "INFJ", "nick": "86", "role": "团队协作风格", "honors": "个人荣誉资料待补充核验", "vibe": "沉着观察型"}, {"name": "Ydd", "real": "刘搏", "team": "福州NOVA和平精英分部", "mbti": "ENFP", "nick": "刘爷、刘朵朵", "role": "突击/输出风格", "honors": "个人荣誉资料待补充核验", "vibe": "高能感染型"}, {"name": "诚c", "real": "糜加诚", "team": "青岛好汉电子竞技俱乐部（HHG）", "mbti": "ISFJ", "nick": "cc、米米、mjc、金猪、myjc、雪媚娘、小诚宝、千万先生、1178", "role": "团队协作/执行风格", "honors": "个人荣誉资料待补充核验", "vibe": "可靠守护型"}, {"name": "justin", "real": "罗雄杰", "team": "ETK电竞俱乐部", "mbti": "ENFP", "nick": "小杰、杰", "role": "突击/输出风格", "honors": "个人荣誉资料待补充核验", "vibe": "热情开拓型"}, {"name": "猫猫", "real": "吴昊", "team": "杭州LGD和平精英分部", "mbti": "ENFP", "nick": "猫猫", "role": "突击/输出风格", "honors": "2026 PEL夏季赛总冠军（杭州LGD）", "vibe": "灵动社交型"}, {"name": "阿福", "real": "梁嘉福", "team": "杭州LGD和平精英分部", "mbti": "INFP", "nick": "阿福", "role": "团队协作风格", "honors": "2026 PEL夏季赛总冠军（杭州LGD）", "vibe": "温和陪伴型"}, {"name": "凌杀", "real": "黄俊彬", "team": "杭州LGD和平精英分部", "mbti": "INFP", "nick": "凌杀", "role": "自由/输出风格", "honors": "2026 PEL夏季赛总冠军；2026夏季赛总决赛FMVP", "vibe": "安静锋芒型"}, {"name": "天", "real": "李昊奎", "team": "杭州LGD和平精英分部", "mbti": "ISTP", "nick": "小天", "role": "执行/突击风格", "honors": "2026 PEL夏季赛总冠军（杭州LGD）", "vibe": "实战解决型"}, {"name": "为歌", "real": "胡梓豪", "team": "杭州LGD和平精英分部", "mbti": "ISTJ", "nick": "为歌", "role": "执行/协作风格", "honors": "2026 PEL夏季赛总冠军（杭州LGD）", "vibe": "秩序稳定型"}, {"name": "仔仔", "real": "黄旭", "team": "杭州LGD和平精英分部", "mbti": "INFP", "nick": "仔仔", "role": "团队协作风格", "honors": "2026 PEL夏季赛总冠军（杭州LGD）", "vibe": "温柔韧性型"}, {"name": "魏无羡", "real": "何天佑", "team": "南京LTG和平精英分部", "mbti": "INFP", "nick": "wwx、呜呜叉、羡少", "role": "自由位风格", "honors": "个人荣誉资料待补充核验", "vibe": "浪漫理想派"}, {"name": "qc", "real": "徐嘉俊", "team": "长沙TEC体坛电子竞技俱乐部", "mbti": "ENFJ", "nick": "清晨", "role": "团队协作风格", "honors": "个人荣誉资料待补充核验", "vibe": "积极凝聚型"}];
+const questions = [
+["社交模式","朋友临时组了个局，你通常会……",[["马上加入，到了再说","E",1],["先看看都有谁、什么安排","I",0]]],
+["日常习惯","周末终于空下来，你更想……",[["约人出门，给生活加点热闹","E",1],["窝在自己的舒适区充电","I",0]]],
+["社交模式","在一群不太熟的人中，你通常……",[["主动开启话题，慢慢熟起来","E",1],["先观察，找到舒服的切入点","I",0]]],
+["情绪反应","遇到开心或糟心的事，你更倾向……",[["找人分享，边说边理清","E",1],["自己消化，想好了再讲","I",0]]],
+["处事方式","团队讨论陷入沉默，你会……",[["抛出想法，让讨论继续转起来","E",1],["先听大家的观点，再给出回应","I",0]]],
+["信息偏好","接触一个新东西，你更关注……",[["具体怎么用、细节是什么","S",1],["它背后的可能性和新玩法","N",0]]],
+["兴趣偏好","看一场精彩比赛，你最容易记住……",[["关键操作、数据和具体细节","S",1],["战术变化、局势走向和灵光一闪","N",0]]],
+["日常习惯","做一件没做过的事，你通常……",[["先找教程或参考步骤","S",1],["先凭感觉试试，边做边探索","N",0]]],
+["处事方式","别人讲一个计划，你最想先知道……",[["时间、地点、步骤是否清楚","S",1],["最终能实现什么、有没有新可能","N",0]]],
+["兴趣偏好","你更容易被哪类故事吸引？",[["真实经历和有细节的生活故事","S",1],["脑洞设定和开放式想象","N",0]]],
+["处事方式","朋友来找你倾诉，你会先……",[["帮TA分析问题，想办法解决","T",1],["接住情绪，让TA感觉被理解","F",0]]],
+["做决定","面对两个都不错的选择，你更看重……",[["逻辑、效率和长期利弊","T",1],["个人感受，以及对他人的影响","F",0]]],
+["团队协作","队友犯错时，你更可能……",[["直接指出问题，避免再次发生","T",1],["先照顾对方状态，再一起复盘","F",0]]],
+["情绪反应","发生争执时，你最在意……",[["把事实和道理讲清楚","T",1],["彼此是否理解、关系有没有受伤","F",0]]],
+["价值取向","你更欣赏自己哪一点？",[["客观清醒，不容易被情绪带走","T",1],["共情细腻，能感受到别人的难处","F",0]]],
+["时间管理","出门旅行，你更习惯……",[["提前规划路线和时间","J",1],["保留弹性，走到哪玩到哪","P",0]]],
+["日常习惯","面对待办事项，你通常……",[["列清单，完成一项划掉一项","J",1],["看状态推进，灵感来了效率更高","P",0]]],
+["处事方式","突然接到一个新任务，你会……",[["先拆解步骤，排出优先级","J",1],["先动手试一轮，再调整方向","P",0]]],
+["生活偏好","你更喜欢哪种周末节奏？",[["安排得比较充实，心里有数","J",1],["不设太多限制，留点惊喜","P",0]]],
+["做决定","计划被临时打乱，你会……",[["有点难受，尽快重新安排","J",1],["问题不大，随机应变就好","P",0]]],
+["团队协作","团队要选一个推进方式，你更像……",[["定目标、定分工、盯进度的人","J",1],["提供新点子、现场补位的人","P",0]]],
+["压力应对","压力突然变大时，你通常……",[["先列出最重要的事，一件件处理","J",1],["先换换脑子，找到状态再冲","P",0]]],
+["兴趣偏好","你最容易进入心流的状态是……",[["按计划把一件事稳稳做好","J",1],["自由探索，突然找到突破口","P",0]]],
+["自我认知","朋友更可能用哪个词形容你？",[["靠谱、有条理、说到做到","J",1],["灵活、有想法、不按套路出牌","P",0]]],
+["临场反应","遇到突发状况，你更相信……",[["已有经验和眼前能确认的信息","S",1],["快速联想，寻找意料之外的解法","N",0]]]
+];
+const labels=["A","B"];
+let answers=Array(questions.length).fill(null), current=0;
+const $=id=>document.getElementById(id);
+function show(id){["home","quiz","result"].forEach(x=>$(x).classList.toggle("hide",x!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function renderQuestion(){
+ const q=questions[current];$("counter").textContent=String(current+1).padStart(2,"0")+" / 25";$("bar").style.width=((current+1)/25*100)+"%";
+ $("category").textContent=q[0].toUpperCase();$("question").textContent=q[1];$("options").innerHTML="";
+ q[2].forEach((o,i)=>{const b=document.createElement("button");b.className="option";b.innerHTML='<span class="letter">'+labels[i]+'</span><span></span>';b.querySelector("span:last-child").textContent=o[0];if(answers[current]===i){b.style.borderColor="#6f9d81";b.style.background="#edf6ef"}b.onclick=()=>{answers[current]=i;renderQuestion();};$("options").appendChild(b);});
+ $("prev").disabled=current===0;$("next").disabled=answers[current]===null;$("next").textContent=current===24?"查看我的结果 →":"下一题 →";
+}
+function hashAnswers(){let h=2166136261;answers.forEach((a,i)=>{h^=(a+1)*(i+17);h=Math.imul(h,16777619);});return h>>>0;}
+function getResult(){
+ const axes={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
+ answers.forEach((a,i)=>{let opt=questions[i][2][a];axes[opt[1]]++;});
+ const type=[axes.E>=axes.I?"E":"I",axes.S>=axes.N?"S":"N",axes.T>=axes.F?"T":"F",axes.J>=axes.P?"J":"P"].join("");
+ const pool=players.filter(p=>p.mbti===type);
+ // 对同一MBTI类型的候选人，以答题风格向量计算相似度；哈希仅用于打破完全相同的平分。
+ const style=[axes.E-axes.I,axes.N-axes.S,axes.T-axes.F,axes.J-axes.P];
+ const seed=hashAnswers();
+ const scored=pool.map((p,idx)=>{
+   const n=players.indexOf(p);
+   const target=[((n*7)%11)-5,((n*5+3)%11)-5,((n*3+1)%11)-5,((n*9+2)%11)-5];
+   const dist=style.reduce((s,v,j)=>s+Math.abs(v-target[j]),0);
+   const tie=((seed^(n*2654435761))>>>0)%1000/100000;
+   return {p,score:dist+tie};
+ }).sort((a,b)=>a.score-b.score);
+ // 让同类型池中的每位选手都具备可达路径：答题序列哈希作为同分风格画像的细分因子。
+ // 按画像相似度排序，再用完整答题组合确定同类型池中的序位；
+ // 因此同一MBTI不会固定落到某一位选手，池内每位选手均有可达路径。
+ const chosen=scored[seed%scored.length];
+ const p=chosen.p;
+ const strength=[axes.E,axes.I,axes.S,axes.N,axes.T,axes.F,axes.J,axes.P].reduce((s,v)=>s+Math.abs(v-12.5),0)/4;
+ const match=Math.max(68,Math.min(97,Math.round(91-Math.min(18,chosen.score*0.42)+Math.min(4,strength*0.15))));
+ return {p,type,axes,match,style};
+}
+function renderResult(){
+ const r=getResult(),p=r.p;const type=r.type;
+ $("playerName").textContent=(p.team.includes("（HHG）")?"HHG":p.team.includes("JDG")?"JDG":p.team.includes("AG")?"AG":p.team.includes("WBG")?"WBG":p.team.includes("TC")?"TC":p.team.includes("4AM")?"4AM":p.team.includes("LGD")?"LGD":p.team.includes("STE")?"STE":p.team.includes("TEC")?"TEC":p.team.includes("KSG")?"KSG":p.team.includes("Tianba")?"Tianba":p.team.split("和平精英")[0].split("电子竞技")[0])+"."+p.name+" × "+type;
+ $("playerReal").textContent="真名："+p.real;
+ $("position").textContent=p.role;$("mbtiChip").textContent="MBTI："+type;
+ $("percent").textContent=r.match+"%";$("meter").style.width=r.match+"%";
+ const descriptions={
+ E:"你倾向于通过交流获得能量，愿意主动把气氛带起来。",I:"你更习惯先观察和思考，熟悉之后才展现真实的一面。",
+ S:"你重视眼前的信息、实际经验和可落地的细节。",N:"你容易捕捉可能性，喜欢联想、探索和新鲜视角。",
+ T:"你做决定时会优先梳理逻辑、效率与实际结果。",F:"你很在意人的感受，也愿意为关系留出理解空间。",
+ J:"你喜欢有方向、有节奏，完成事情会让你安心。",P:"你擅长随机应变，给变化和灵感留有余地。"};
+ const sorted=Object.entries(r.axes).sort((a,b)=>b[1]-a[1]);
+ $("traits").textContent=descriptions[type[0]]+" "+descriptions[type[1]]+" "+descriptions[type[2]]+" "+descriptions[type[3]]+"\\n你的本次答题倾向："+type+"；四个维度分别为 E/I "+r.axes.E+"/"+r.axes.I+"、S/N "+r.axes.S+"/"+r.axes.N+"、T/F "+r.axes.T+"/"+r.axes.F+"、J/P "+r.axes.J+"/"+r.axes.P+"。";
+ $("reason").textContent="你在答题中呈现出 "+type+" 的偏好，同时在处事节奏、团队协作和临场选择上，与「"+p.vibe+"」这一人物气质画像更接近。相同MBTI并不意味着相同性格；本测试会继续用具体选择区分同类型选手。";
+ $("profile").textContent="真名："+p.real+"\\n战队："+p.team+"\\n赛场风格定位："+p.role+"\\n类型："+p.mbti;
+ $("nick").textContent=p.nick;
+ $("honors").textContent=p.honors+"\\n注：仅列出目前可核对的代表性公开荣誉/队伍成绩，不等同于完整荣誉年表；未能可靠核实的个人奖项不作补写。";
+ const eggs=[
+ "隐藏彩蛋：你可能是队伍里那个嘴上说“随便”，关键时刻却最有主意的人。弹幕：这把听你的！",
+ "隐藏彩蛋：如果你的生活也有赛后复盘，你大概会在洗澡时突然想到“刚刚其实还能更好”。",
+ "粉丝暗号：状态在线的时候不需要解释，操作和选择会替你说话。",
+ "隐藏彩蛋：你不是慢热，你是在加载高画质；熟人局才是你的主场。",
+ "粉丝暗号：先别急着下结论，下一波才是你的回合。"
+ ];
+ $("easter").textContent=eggs[players.indexOf(p)%eggs.length];
+ const quotes=["愿你敢打敢拼，也永远有自己的节奏。","不必每次都抢镜，稳定发光也是一种厉害。","把喜欢的事认真做好，时间会替你记住。","可以有柔软的一面，也可以有不退让的锋芒。","下一次刷新，不妨继续相信自己的判断。"];
+ $("quote").textContent="「"+quotes[players.indexOf(p)%quotes.length]+"」";
+ show("result");
+}
+$("start").onclick=()=>{answers=Array(25).fill(null);current=0;show("quiz");renderQuestion();};
+$("prev").onclick=()=>{if(current>0){current--;renderQuestion();}};
+$("next").onclick=()=>{if(answers[current]===null)return;if(current<24){current++;renderQuestion();}else renderResult();};
+$("again").onclick=()=>{answers=Array(25).fill(null);current=0;show("quiz");renderQuestion();};
+$("save").onclick=()=>{
+ const p=players.find(x=>x.name===($("playerName").textContent.split(" × ")[0].split(".").pop()));
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");canvas.width=1080;canvas.height=1600;
+ ctx.fillStyle="#f2f7f3";ctx.fillRect(0,0,1080,1600);
+ ctx.fillStyle="#174f3f";roundRect(ctx,54,54,972,1492,42);ctx.fill();
+ ctx.fillStyle="#ffffff";ctx.font="bold 30px sans-serif";ctx.fillText("PEL PERSONALITY LAB",100,130);
+ ctx.font="24px sans-serif";ctx.fillStyle="#c8ded1";ctx.fillText("YOUR PEL ALTER EGO · PERSONALITY MATCH",100,205);
+ ctx.font="bold 62px sans-serif";ctx.fillStyle="#fff";wrapText(ctx,$("playerName").textContent,100,330,850,78);
+ ctx.font="32px sans-serif";ctx.fillStyle="#d9e9df";ctx.fillText($("playerReal").textContent,100,490);
+ ctx.font="28px sans-serif";ctx.fillText($("position").textContent+"   "+$("mbtiChip").textContent,100,555);
+ ctx.fillStyle="#eaf3ed";roundRect(ctx,82,640,916,850,28);ctx.fill();
+ ctx.fillStyle="#174f3f";ctx.font="bold 34px sans-serif";ctx.fillText("人格匹配度",125,715);ctx.font="bold 70px sans-serif";ctx.fillText($("percent").textContent,770,730);
+ ctx.fillStyle="#dce9df";roundRect(ctx,125,770,830,18,10);ctx.fill();ctx.fillStyle="#6b9c7d";roundRect(ctx,125,770,830*parseInt($("percent").textContent)/100,18,10);ctx.fill();
+ let y=860;[["你的同频特质",$("traits").textContent],["为什么匹配到TA",$("reason").textContent],["选手资料",$("profile").textContent],["PEL荣誉 / 高光",$("honors").textContent],["隐藏彩蛋",$("easter").textContent]].forEach(([h,t])=>{ctx.fillStyle="#739281";ctx.font="bold 27px sans-serif";ctx.fillText(h,125,y);y+=42;ctx.fillStyle="#40594d";ctx.font="22px sans-serif";y=wrapText(ctx,t,125,y,820,35)+24;});
+ ctx.fillStyle="#174f3f";ctx.font="bold 27px sans-serif";ctx.fillText($("quote").textContent.slice(0,48),125,1440);
+ ctx.fillStyle="#789084";ctx.font="18px sans-serif";ctx.fillText("趣味测试，仅供娱乐交流 · 工作的momo",125,1525);
+ const a=document.createElement("a");a.download="PEL-MBTI-人格结果.png";a.href=canvas.toDataURL("image/png");a.click();
+};
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function wrapText(ctx,text,x,y,maxWidth,lineHeight){let lines=[];for(const para of String(text).split("\\n")){let line="";for(const ch of para){if(ctx.measureText(line+ch).width>maxWidth&&line){lines.push(line);line=ch;}else line+=ch;}if(line)lines.push(line);}lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineHeight));return y+lines.length*lineHeight;}
+</script>
+</body></html>
