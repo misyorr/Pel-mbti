@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173f35">
+<title>PEL X MBTI 综合测试</title>
+<style>
+:root{--green:#173f35;--deep:#102f28;--mid:#2f6655;--sage:#dce9df;--cream:#f7f7ef;--paper:#fffefa;--ink:#20372f;--muted:#718078;--gold:#c6a66b;--line:#dce4dc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+button{font:inherit;cursor:pointer}.app{max-width:760px;margin:0 auto;padding:22px 17px 54px}.topline{display:flex;align-items:center;justify-content:space-between;color:var(--mid);font-size:12px;letter-spacing:2px;font-weight:800}.brandmark{display:flex;align-items:center;gap:8px}.dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #c6a66b22}.hero{margin-top:24px;background:var(--green);color:#fff;border-radius:25px;padding:34px 27px 30px;position:relative;overflow:hidden;box-shadow:0 15px 35px #173f351c}.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;width:250px;height:250px;right:-95px;top:-130px}.hero:after{width:170px;height:170px;right:-52px;top:-90px}.eyebrow{color:#d9c69b;font-size:11px;letter-spacing:3px;font-weight:700}.hero h1{font-size:clamp(30px,7vw,48px);line-height:1.18;margin:13px 0 12px;letter-spacing:1px}.hero h1 span{color:#d9c69b}.hero p{color:#e2ebe5;font-size:14px;max-width:470px;margin:0}.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.pill{border:1px solid #ffffff42;color:#f1f5f0;border-radius:99px;padding:5px 11px;font-size:11px}.section{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:16px}.section h2{font-size:17px;margin:0 0 12px;color:var(--green)}.section p{font-size:13px;color:var(--muted);margin:7px 0}.notice{background:#f0f4ed;border-left:3px solid var(--gold);padding:13px 15px;border-radius:8px;font-size:12px;color:#596a60}.declaration{font-size:12px!important;color:#65746b!important;line-height:1.8}.creator-declaration{font-weight:800!important;color:#53645a!important}.roster-copy{font-weight:700!important;overflow-wrap:anywhere;line-height:2!important}.primary,.secondary{border:0;border-radius:13px;padding:14px 22px;font-weight:750;transition:.2s}.primary{background:var(--green);color:white;box-shadow:0 7px 16px #173f3520}.primary:hover{background:var(--mid);transform:translateY(-1px)}.secondary{background:#e9efe8;color:var(--green)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.full{width:100%}.hidden{display:none!important}
+.progress-wrap{margin:22px 2px 20px}.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:8px}.progress{height:7px;background:#e4eae2;border-radius:20px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mid),#a9b991);border-radius:20px;transition:width .35s}
+.question-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:25px 20px;box-shadow:0 8px 24px #173f3508;animation:rise .35s ease}.q-kicker{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:800}.question-card h2{font-size:21px;line-height:1.45;margin:10px 0 8px;color:var(--green)}.q-sub{font-size:12px;color:var(--muted);margin-bottom:19px}.option{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 14px;margin:9px 0;color:var(--ink);transition:.18s}.option:hover{border-color:#88a695;background:#f6f9f4}.option.selected{border:1.5px solid var(--mid);background:#edf4ed;box-shadow:inset 0 0 0 1px #2f665522}.letter{flex:0 0 25px;height:25px;border-radius:8px;background:#edf1e9;color:var(--mid);display:grid;place-items:center;font-size:12px;font-weight:800}.option.selected .letter{background:var(--green);color:white}.option span:last-child{font-size:13px;line-height:1.55;padding-top:2px}.q-nav{display:flex;justify-content:space-between;gap:12px;margin-top:17px}.q-nav button{min-width:112px}.result-head{background:var(--green);color:white;border-radius:23px;padding:27px 23px;position:relative;overflow:hidden}.result-head:after{content:"✦";position:absolute;right:22px;top:12px;font-size:65px;color:#ffffff16}.result-eyebrow{font-size:11px;letter-spacing:2px;color:#d9c69b}.result-head h2{font-size:29px;margin:10px 0 5px;line-height:1.25}.result-head .type{font-size:15px;color:#e4eade}.score{display:inline-flex;align-items:center;gap:7px;margin-top:17px;background:#ffffff18;border:1px solid #ffffff30;border-radius:99px;padding:7px 13px;font-size:12px}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.info{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:15px}.info small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;margin-bottom:4px}.info strong{font-size:14px;color:var(--green)}.result-section{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:19px;margin-top:13px}.result-section h3{font-size:15px;color:var(--green);margin:0 0 10px;display:flex;align-items:center;gap:8px}.result-section h3:before{content:"";width:4px;height:15px;border-radius:5px;background:var(--gold)}.result-section p,.result-section li{font-size:13px;color:#53645a;line-height:1.8}.result-section ul{padding-left:18px;margin:5px 0}.taglist{display:flex;flex-wrap:wrap;gap:7px}.tag{background:#edf3eb;color:#3b6553;padding:5px 10px;border-radius:99px;font-size:11px}.quote{font-size:17px!important;color:var(--green)!important;font-weight:750;line-height:1.65!important}.footer{text-align:center;color:#8b988e;font-size:11px;margin-top:28px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#183f35;color:white;padding:10px 16px;border-radius:99px;font-size:12px;box-shadow:0 6px 20px #0002;z-index:5;white-space:nowrap}
+@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}@media(min-width:650px){.app{padding-top:30px}.hero{padding:43px 40px}.question-card{padding:32px}.section{padding:25px}}@media(max-width:420px){.app{padding-left:12px;padding-right:12px}.hero{padding:28px 21px}.section{padding:18px}.result-grid{gap:8px}.info{padding:12px}.result-head h2{font-size:25px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="topline"><div class="brandmark"><i class="dot"></i> PEL PERSONALITY LAB</div><span>VOL. 01 / MBTI</span></div>
+  <section id="home">
+    <header class="hero">
+      <div class="eyebrow">A LITTLE TEST · A LOT OF YOU</div>
+      <h1>PEL <span>×</span> MBTI<br>综合人格测试</h1>
+      <p>如果你的性格住进PEL赛场，会和谁产生奇妙的共鸣？从生活里的小选择出发，找到你的专属选手映照。</p>
+      <div class="hero-meta"><span class="pill">25道生活化单选题</span><span class="pill">40位选手资料库</span><span class="pill">约5分钟</span></div>
+    </header>
+    <section class="section">
+      <h2>开始前，先了解一下</h2>
+      <p>这不是简单的“选项对应选手”。测试会综合你的行为偏好、情绪与处事风格、MBTI倾向和星座元素气质，寻找更接近的选手画像。</p>
+      <div class="notice">评分模型（暂定）：选手性格与行为风格 20% · 星座元素气质 40% · MBTI偏好 40%。最终结果另加入选手均衡机制，避免少数选手长期垄断输出。星座部分依据答题呈现的气质倾向推算，并非读取你的真实出生星座。</div>
+      <div class="actions"><button class="primary full" id="startBtn">开始测试 →</button></div>
+    </section>
+    <section class="section">
+      <h2>测试声明</h2>
+      <p class="declaration">本测试仅供娱乐与粉丝交流使用，不属于专业心理测评、人格诊断或职业评估，结果不代表选手本人真实人格，也不构成对选手性格的权威判断。MBTI及星座仅作为趣味分类参考。</p>
+      <p class="declaration">选手资料及荣誉依据制作者提供的素材整理，可能存在资料更新或口径差异，正式荣誉信息请以PEL官方发布为准。</p>
+      <p class="declaration creator-declaration">本网址(制作者小红书id:momo9777)全程自制，为小红书付费链接，售价0.99。万分感谢各位老师支持！禁止在网络上直接发出网址！禁止盗用！禁止用此引流！最终解释权归制作者所有！</p>
+    </section>
+    <section class="section" id="rosterSection">
+      <h2>选用选手名单</h2>
+      <p class="declaration roster-copy">选用选手名单: Alan、猫猫、诚c、Gap导师、Order令、Paraboy伞兵、33Svan、白小纯、passion、Remember、Suk、青稚、Wyy、Princess、咚咚、领域、花花、mingskr、神森森、闪电、浅唱、任、司马光、吒宝、子枫、小锁、仙崽、无痕、晚吟、沫竹、芷田、86、Ydd、justin、阿福、凌杀、天、为歌、魏无羡、qc</p>
+    </section>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="progress-wrap"><div class="progress-label"><span id="progressText">QUESTION 01 / 25</span><span id="progressPct">4%</span></div><div class="progress"><i id="progressBar"></i></div></div>
+    <div class="question-card" id="questionCard">
+      <div class="q-kicker" id="qKicker">01 / DAILY RHYTHM</div><h2 id="qTitle"></h2><div class="q-sub" id="qSub">选择最接近你真实状态的一项，没有标准答案。</div><div id="options"></div>
+    </div>
+    <div class="q-nav"><button class="secondary" id="prevBtn">← 上一题</button><button class="primary" id="nextBtn" disabled>下一题 →</button></div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="result-head">
+      <div class="result-eyebrow">YOUR PEL × MBTI MATCH</div>
+      <h2 id="rName"></h2><div class="type" id="rType"></div>
+      <div class="score">✦ 综合匹配度 <b id="rScore"></b></div>
+    </div>
+    <div class="result-grid">
+      <div class="info"><small>REAL NAME / 真名</small><strong id="rReal"></strong></div>
+      <div class="info"><small>ZODIAC / 星座</small><strong id="rZodiac"></strong></div>
+      <div class="info"><small>MBTI</small><strong id="rMbti"></strong></div>
+      <div class="info"><small>NICKNAMES / 常见昵称</small><strong id="rNick"></strong></div>
+    </div>
+    <div class="result-section"><h3>选手资料库 · 荣誉记录</h3><ul id="rHonors"></ul></div>
+    <div class="result-section"><h3>为什么是你们？</h3><p id="rReason"></p><div class="taglist" id="rTags"></div></div>
+    <div class="result-section"><h3>隐藏彩蛋</h3><p id="rEaster"></p></div>
+    <div class="result-section"><h3>写给你的专属一句话</h3><p class="quote" id="rCopy"></p></div>
+    <div class="actions"><button class="secondary full" id="againBtn">重新测试 ↻</button></div>
+    <section class="result-section"><h3>制作者声明</h3><p class="declaration creator-declaration">本网址(制作者小红书id:momo9777)全程自制，为小红书付费链接，售价0.99。万分感谢各位老师支持！禁止在网络上直接发出网址！禁止盗用！禁止用此引流！最终解释权归制作者所有！</p></section>
+  </section>
+  <div class="footer">PEL × MBTI · 趣味人格企划<br>MADE WITH CARE BY MOMO</div>
+</main>
+<script>
+const players = [
+{team:"TC",name:"Alan",real:"张超群",zodiac:"白羊座 · 04/16",mbti:"ISFP",nick:"Alan、阿兰",element:"fire",traits:["自由","感受力","灵活"],honors:["2021年PEL春季赛亚军","2022年、2024年曾获得周冠军","曾多次入选《和平精英》亚运版本项目国家集训队候选名单"],easter:"阿兰。素材中记录的赛场关键词：稳定发挥与灵活应变。",copy:"不必成为最喧闹的那个人，你认真做自己的样子就已经很耀眼。"},
+{team:"JDG",name:"Gap",real:"宋建涛",zodiac:"摩羯座 · 12/25",mbti:"ISTP",nick:"导师",element:"earth",traits:["冷静","拆解问题","执行"],honors:["2023 PEL年度最佳自由人","PEL生涯总淘汰数突破1000","2026年PEL春季赛第四周周淘汰王","随WBG获得2023年PEL春季赛周冠军及季军、夏季赛季军，并参加PMGC全球总决赛"],easter:"“导师”这个昵称本身就很有记忆点。",copy:"先观察，再出手。真正的强大，往往不需要提前宣告。"},
+{team:"RSG",name:"Order",real:"曾泽海",zodiac:"白羊座 · 04/04",mbti:"ISFP-A",nick:"令、世一狂、公主令",element:"fire",traits:["爆发","行动","专注"],honors:["PEC、PMGC、PEL联赛等顶级赛事冠军","两夺PMGC全球总决赛冠军","2021 PMGC FMVP","PEL联赛首位达成2000次淘汰的选手","2025和平精英香港邀请赛冠军、和平精英世界杯亚军"],easter:"“世一狂”是粉丝熟悉的高光标签。",copy:"把热爱变成行动力，把每一次出发都打成自己的高光。"},
+{team:"JDG",name:"Paraboy",real:"朱伯丞",zodiac:"白羊座 · 03/25",mbti:"INTP",nick:"伞兵、詹姆伞、扒拉、脖疼、zhub、大坝",element:"fire",traits:["思考","创造","专注"],honors:["2023年杭州亚运会和平精英亚运版本冠军","多次获得PMGC全球总决赛冠军","多次PEL联赛冠军","多次赛事MVP、得分王、淘汰王","入选PEL初代名人堂"],easter:"“伞兵”是PEL粉丝熟悉的标志性称呼。",copy:"保持好奇，保持锋芒。你的脑海里，永远有下一种可能。"},
+{team:"KONE",name:"passion",real:"蒋奇齐",zodiac:"双子座 · 06/06",mbti:"INFP",nick:"passion",element:"air",traits:["理想","共情","灵感"],honors:["2023 PEL夏季赛亚军","2023 ECEA东亚电竞锦标赛代表中国队夺金","2024 PEL春季赛常规赛第三周周决赛冠军","2026 PEL夏季赛常规赛第一周入选周最佳阵容"],easter:"名字 passion，本身就像一份关于热爱的注脚。",copy:"柔软不是退让，心里有光的人，也可以拥有坚定的方向。"},
+{team:"LTG",name:"Remember",real:"袁新松",zodiac:"摩羯座 · 12/29",mbti:"INFP",nick:"Remember",element:"earth",traits:["理想","沉淀","韧性"],honors:["2022 PEL夏季赛总冠军","首届伞兵杯总冠军"],easter:"Remember，记住那些认真走过的时刻。",copy:"愿你不慌不忙，带着自己的节奏，走向值得铭记的远方。"},
+{team:"WBG",name:"Suk",real:"冯姝杰",zodiac:"天秤座 · 10/22",mbti:"ISTJ",nick:"像素、素素",element:"air",traits:["秩序","判断","稳定"],honors:["2020 PEL S3总冠军、FMVP、得分王","2020 PMGC联赛阶段冠军、FMVP","2021 PEL S4总决赛FMVP","2023 PEL年度最佳阵容、年度最具价值选手","2024 PEL春季赛常规赛MVP、最佳指挥"],easter:"“像素”是粉丝熟悉的昵称。",copy:"把每一步走扎实，时间会替你的认真留下答案。"},
+{team:"TC",name:"Wyy",real:"陈琦",zodiac:"天秤座 · 10/23",mbti:"ISFP-T",nick:"wyy",element:"air",traits:["感受力","灵活","韧性"],honors:["2021年随STE获得PEL S4总冠军","2020年入选PEL年度最佳阵容","PEL S1、S2等多个赛季获得常规赛周冠军","截至素材记录的2026年底，总淘汰数突破2700","曾入选2023年杭州亚运会国家集训队候选名单"],easter:"wyy的名字已经成为许多粉丝熟悉的赛场记忆。",copy:"允许自己敏感，也允许自己勇敢。温柔和强大从来不冲突。"},
+{team:"Crab",name:"Princess",real:"陈淼",zodiac:"双子座 · 06/01",mbti:"ENFJ",nick:"公主",element:"air",traits:["带动","共情","表达"],honors:["2025 PEL年度进步最快选手","获得联赛登场与周赛高光表现"],easter:"“公主”是她的常见昵称。",copy:"你有让气氛亮起来的能力，也有让身边人安心的力量。"},
+{team:"TEC",name:"白小纯",real:"陈礼根",zodiac:"双子座 · 05/26",mbti:"INFP",nick:"小纯、陈礼根、根儿",element:"air",traits:["理想","共情","韧性"],honors:["2024年PEL春季赛总冠军","2024年PEL春季赛常规赛最佳新秀","多次获得PEL常规赛及季后赛单场MVP"],easter:"“小纯”“根儿”都是粉丝常用称呼。",copy:"心里有柔软的地方，也有不愿轻易认输的倔强。"},
+{team:"TEC",name:"咚咚",real:"蔡冬冬",zodiac:"摩羯座 · 12/24",mbti:"INFJ",nick:"咚咚",element:"earth",traits:["洞察","沉静","协作"],honors:["2024年PEL春季赛周决赛冠军","多次入选PEL周最佳阵容","联赛个人淘汰数突破1000"],easter:"“咚咚”是他的常见昵称。",copy:"安静地观察世界，然后用自己的方式认真回应。"},
+{team:"AG",name:"领域",real:"刘金山",zodiac:"处女座 · 09/15",mbti:"INFP",nick:"领域、金山",element:"earth",traits:["理想","韧性","专注"],honors:["2023、2024、2026年随队获得PEL联赛总冠军","2026年名古屋亚运会和平精英亚运版本项目银牌","PEL赛区首位且截至素材记录唯一一位PUBGM世界赛三冠选手"],easter:"“领域”这个名字，也像是在不断拓展自己的边界。",copy:"别急着定义自己，你的可能性远比眼前的边界更大。"},
+{team:"AG",name:"花花",real:"陈玉萌",zodiac:"处女座 · 09/12",mbti:"INFJ",nick:"花花、花神",element:"earth",traits:["洞察","沉静","关键时刻"],honors:["杭州亚运会和平精英亚运版本金牌","2024 PEL秋季赛总冠军、2026 PEL春季赛总冠军","2024秋季赛总决赛FMVP、年度最具价值选手","亚运征途东亚第一、全明星单排赛冠军","2026名古屋亚运会银牌"],easter:"“花神”是粉丝熟悉的昵称。",copy:"愿你在自己的季节里尽情盛放，不必和任何人比较。"},
+{team:"4AM",name:"mingskr",real:"陈浩明",zodiac:"金牛座 · 05/09",mbti:"ENFP",nick:"ming、明哥",element:"earth",traits:["热情","感染力","灵感"],honors:["2021年PEL S1总冠军","2021年PEI亚洲邀请赛冠军","2019年PMCO全球总决赛季军","职业生涯多次获得PEL周冠军及常规赛周MVP"],easter:"“周冠大魔王”是素材中提到的赛场称号。",copy:"把热情带到每个日常里，你的能量会感染整个世界。"},
+{team:"4AM",name:"神森森",real:"吴昌涛",zodiac:"白羊座 · 03/26",mbti:"ESFP",nick:"SSS",element:"fire",traits:["热情","行动","带动"],honors:["2022 PEL夏季赛常规赛MVP、最佳指挥位","2022第四届和平精英微博杯总冠军","2024 PEL秋季赛总决赛总冠军","2022 PEL春季赛第三周周MVP、夏季赛第三及第四周周MVP"],easter:"SSS是他的常见昵称。",copy:"热烈地生活，痛快地奔跑。你本来就自带聚光灯。"},
+{team:"RSG",name:"闪电",real:"姚晨毅",zodiac:"处女座 · 09/15",mbti:"ESFJ",nick:"闪电",element:"earth",traits:["协作","责任","执行"],honors:["2022 PEL春季赛总冠军","2022 PEL夏季赛周冠军","2025 PEL春季赛总决赛季军"],easter:"“闪电”这个名字，自带速度感。",copy:"可靠不是天生的标签，而是一次次认真回应的结果。"},
+{team:"Tianba",name:"青稚",real:"张庆波",zodiac:"狮子座 · 08/02",mbti:"ENTJ-T",nick:"青稚、稚神、张庆波、庆波",element:"fire",traits:["领导","目标","决断"],honors:["2024 PEL春季赛总冠军、总决赛FMVP","2025 PEL春季赛总决赛亚军、FMVP","2025和平精英刺激杯总冠军及FMVP","2026 PEL巅峰挑战赛S2至S4三连冠","2024 EWC季军；2026 EWC世俱杯、PMMI澳门邀请赛FMVP","2025 PEL夏季赛常规赛MVP、年度飞跃选手奖"],easter:"“青云稚梦”是素材中提到的专属FMVP枪械皮肤名称。",copy:"目标感是你的罗盘，愿你一直有勇气，把想去的地方变成抵达。"},
+{team:"Tianba",name:"浅唱",real:"王程锦",zodiac:"摩羯座 · 01/10",mbti:"INFP",nick:"浅唱",element:"earth",traits:["理想","沉淀","协作"],honors:["2026 PEL夏季赛周冠军","2026和平精英澳门邀请赛（PMMI）季军","2026和平精英电竞世界杯（EWC/PMWC）第五名","2026 PEL巅峰挑战赛年度总决赛冠军"],easter:"“浅唱”这个名字，像一段不疾不徐的旋律。",copy:"不必声量很大，只要一直向前，你的故事自会被听见。"},
+{team:"4AM",name:"任",real:"王嘉周",zodiac:"双子座 · 06/10",mbti:"INTJ",nick:"任、小任",element:"air",traits:["策略","独立","专注"],honors:["2026 PEL春季赛第七周周决赛周冠军","多次贡献独狼吃鸡高光对局","多次入选PEL周最佳阵容"],easter:"“小任”是常见昵称。",copy:"独立思考，坚定选择。你的路线不必和任何人相同。"},
+{team:"AG",name:"司马光",real:"刘云雨",zodiac:"双鱼座 · 03/04",mbti:"ENFP",nick:"光光、阿光",element:"water",traits:["热情","灵感","感染力"],honors:["2023年杭州亚运会和平精英亚运版本金牌","PEL联赛2次总冠军","2次入选PEL年度最佳阵容"],easter:"“光光”“阿光”都是亲切的粉丝称呼。",copy:"愿你永远保留那份好奇，走到哪里都能遇见新的惊喜。"},
+{team:"KSG",name:"吒宝",real:"吴亚飞",zodiac:"摩羯座 · 01/17",mbti:"ENFJ",nick:"金蛋、吒蛋、耳鼻喉",element:"earth",traits:["带动","共情","表达"],honors:["2025 PEL夏季赛总决赛季军","2026 PEL巅峰挑战赛总决赛季军","2023 PEL夏季赛总决赛亚军","2023 ECEA东亚电竞锦标赛冠军"],easter:"“金蛋”“吒蛋”是粉丝熟悉的昵称。",copy:"你的真诚会被看见，你的热烈也值得被好好回应。"},
+{team:"AG",name:"子枫",real:"何疆洪",zodiac:"天蝎座 · 11/21",mbti:"ISTJ",nick:"子枫",element:"water",traits:["秩序","专注","执行"],honors:["2026 PEL春季赛、夏季赛总冠军","2026名古屋亚运会和平精英亚运版本项目银牌","2026 PEL春季赛常规赛最佳新秀","出道后取得队史周冠军及春季赛三连周冠成就"],easter:"素材记录了他出道仅数日便随队取得周冠军的经历。",copy:"把每一次准备都做到位，机会来临时，你自然能接得住。"},
+{team:"4AM",name:"小锁",real:"邓宇航",zodiac:"射手座 · 12/07",mbti:"INFJ",nick:"小锁",element:"fire",traits:["洞察","沉静","成长"],honors:["2024年加入4AM青训","2026年1月30日正式登上PEL大名单，并在春季赛、夏季赛作为突击位选手参赛"],easter:"从青训到一队，每一步成长都值得被记录。",copy:"慢慢来，认真积累的每一刻，都会在未来找到回响。"},
+{team:"AG",name:"仙崽",real:"贺睿博",zodiac:"水瓶座 · 02/14",mbti:"INFP",nick:"仙崽",element:"air",traits:["理想","灵感","协作"],honors:["2026 PEL春季赛总决赛冠军","2026 PEL春季赛随队达成三连周冠","2026 PEL夏季赛第二周周冠军"],easter:"“仙崽”是他的常见昵称。",copy:"带着一点天马行空，也带着坚定的热爱，去创造自己的答案。"},
+{team:"RSG",name:"无痕",real:"刘春阳",zodiac:"处女座 · 09/05",mbti:"ISFP",nick:"无痕、小甜甜、闺蜜",element:"earth",traits:["感受力","灵活","细腻"],honors:["2025年PEL夏季赛狙击枪淘汰榜榜首"],easter:"“小甜甜”“闺蜜”是粉丝常用的趣味昵称。",copy:"不争一时的热闹，认真做自己的你，自有独特光芒。"},
+{team:"AG",name:"晚吟",real:"赵施旭",zodiac:"金牛座 · 05/04",mbti:"INTJ",nick:"晚吟",element:"earth",traits:["策略","独立","专注"],honors:["曾获得PEN联赛总决赛FMVP","2026 PEL夏季赛入选第五周最佳阵容，获最佳突击位"],easter:"晚吟，名字里就有一种沉静的力量。",copy:"保持清醒，也别忘了给梦想留一点浪漫。"},
+{team:"KSG",name:"沫竹",real:"罗涛",zodiac:"狮子座 · 08/21",mbti:"ESFJ",nick:"沫竹、竹爷爷",element:"fire",traits:["协作","责任","带动"],honors:["2021 PEL S2总冠军（效力于TJB）","2023 PEL夏季赛总冠军（效力于TEC）"],easter:"“竹爷爷”是粉丝熟悉的昵称。",copy:"你让团队更完整，也让平凡的日子多了值得期待的部分。"},
+{team:"STE",name:"芷田",real:"李惠泽",zodiac:"狮子座 · 08/20",mbti:"ISFP",nick:"芷田、大王",element:"fire",traits:["自由","感受力","成长"],honors:["2025年3月13日正式登上PEL赛场","素材记录其目前效力于深圳STE战队"],easter:"“大王”是他的常见昵称。",copy:"保持自己的节奏，属于你的舞台会在前方亮起。"},
+{team:"TEC",name:"33Svan",real:"钟鸿森",zodiac:"狮子座 · 07/30",mbti:"ESTJ",nick:"33、3宝、岁岁、大帅、Oo3、鸽",element:"fire",traits:["组织","执行","责任"],honors:["2019年首届PEL职业联赛总冠军","2020年PEL S3总冠军","2020年PMGC联赛阶段MVP","2022年PEL夏季赛最佳架枪位","2023微博竞燃之夜年度期待电竞选手、2024年度最受欢迎选手"],easter:"“大帅”“岁岁”等都是粉丝熟悉的称呼。",copy:"稳住阵脚，扛起责任。你的可靠，是团队最有力的底气。"},
+{team:"STE",name:"86",real:"陶露鹏",zodiac:"双子座 · 06/17",mbti:"INFJ",nick:"86",element:"air",traits:["洞察","沉静","韧性"],honors:["2021 PEL S2赛季亚军","2020 PEL S3常规赛伤害王、最佳自由人","2021 PEL S1常规赛最佳自由人","2025 PEL夏季赛常规赛最佳进步选手、淘汰王、常规赛MVP"],easter:"数字“86”就是他的常见称呼。",copy:"看得深，也走得稳。愿你的坚持总能等到回声。"},
+{team:"NOVA",name:"Ydd",real:"刘搏",zodiac:"天秤座 · 10/19",mbti:"ENFP",nick:"刘爷、刘朵朵",element:"air",traits:["热情","灵感","表达"],honors:["2023年随队获得PEL春季赛总决赛冠军"],easter:"“刘爷”“刘朵朵”是常见昵称。",copy:"把好奇心留给世界，把热爱留给自己，生活会有很多新展开。"},
+{team:"HHG",name:"诚c",real:"糜加诚",zodiac:"双子座 · 05/25",mbti:"ISFJ",nick:"cc、米米、mjc、金猪、myjc、雪媚娘、小诚宝、千万先生、1178",element:"air",traits:["守护","细腻","稳定"],honors:["2021 PEL S2总决赛FMVP、S3总决赛FMVP","2020 S3常规赛第一周单日五场28淘汰记录、常规赛最佳阵容突击位","2021年度最佳阵容突击位","2022、2023年度最佳阵容突击位","2024秋季赛、2025春季赛常规赛最佳阵容突击位","2021年以1178万元转会费加盟LGD，成为PEL转会史标志性事件"],easter:"“1178”“千万先生”都是与那次标志性转会相关的粉丝记忆。",copy:"你总在认真照顾细节。愿这份温柔，也能被世界稳稳接住。"},
+{team:"ETK",name:"justin",real:"罗雄杰",zodiac:"狮子座 · 08/07",mbti:"ENFP",nick:"小杰、杰",element:"fire",traits:["热情","灵感","感染力"],honors:["2022年PEL夏季赛最佳新秀","2022年PEL年度最佳新秀"],easter:"“小杰”“杰”是常见昵称。",copy:"不妨大胆一点，把灵感变成行动，把喜欢变成擅长。"},
+{team:"LGD",name:"猫猫",real:"吴昊",zodiac:"水瓶座 · 01/25",mbti:"ENFP",nick:"猫猫",element:"air",traits:["灵感","带动","适应"],honors:["2026 PEL夏季赛总决赛冠军","2024 PEL秋季赛总决赛亚军","2024和平精英度假岛杯冠军","2022、2024、2025、2026等赛季多次获得周冠军","2021 PEL S2、S4赛季季军"],easter:"猫猫转型指挥后带队登上领奖台，是素材中的一段职业经历。",copy:"保持灵动，也保持认真。愿你永远有能力给生活带来惊喜。"},
+{team:"LGD",name:"阿福",real:"梁嘉福",zodiac:"天蝎座 · 10/28",mbti:"INFP",nick:"阿福",element:"water",traits:["理想","沉淀","协作"],honors:["随队获得2023 PEL夏季赛常规赛周冠军","2024 PEL度假岛杯冠军、2024 PEL秋季赛亚军","2026 PEL夏季赛总冠军","2023 PEL夏季赛常规赛最佳架枪位"],easter:"“阿福”是他的常见昵称。",copy:"愿你有柔软的心，也有把想做的事一点点完成的耐心。"},
+{team:"LGD",name:"凌杀",real:"黄俊彬",zodiac:"天蝎座 · 11/06",mbti:"INFP",nick:"凌杀",element:"water",traits:["专注","韧性","关键时刻"],honors:["2026 PEL夏季赛总决赛冠军、FMVP"],easter:"FMVP是对关键时刻表现的一份重要肯定。",copy:"不必时时刻刻证明自己，关键时刻的你自有答案。"},
+{team:"LGD",name:"天",real:"李昊奎",zodiac:"天秤座 · 10/03",mbti:"ISTP",nick:"小天",element:"air",traits:["冷静","拆解问题","灵活"],honors:["2023 PEL年度最佳新秀","2025 PEL春季赛常规赛最佳突击位"],easter:"“小天”是他的常见昵称。",copy:"把复杂留给思考，把简单留给行动。"},
+{team:"LGD",name:"为歌",real:"胡梓豪",zodiac:"天蝎座 · 11/16",mbti:"ISTJ",nick:"为歌",element:"water",traits:["秩序","执行","目标"],honors:["2025 PEL夏季赛常规赛最佳新秀","2026 PEL夏季赛总冠军"],easter:"“为歌”是他的常见昵称。",copy:"稳稳走好每一步，属于你的掌声会如约而至。"},
+{team:"LTG",name:"魏无羡",real:"何天佑",zodiac:"水瓶座 · 02/04",mbti:"INFP",nick:"wwx、呜呜叉、羡少",element:"air",traits:["理想","自由","韧性"],honors:["2022年PEL春季赛总决赛FMVP","2022年PMGC总决赛“鹰眼”","2023年PEL春季赛及夏季赛常规赛最佳自由人"],easter:"“羡少”“呜呜叉”是粉丝熟悉的昵称。",copy:"愿你自由而坚定，既有仗剑出发的勇气，也有温柔回望的能力。"},
+{team:"TEC",name:"qc",real:"徐嘉俊",zodiac:"天蝎座 · 10/26",mbti:"ENFJ",nick:"清晨",element:"water",traits:["带动","共情","协作"],honors:["2021年PMGC世界冠军","2023年PEL夏季赛冠军"],easter:"“清晨”是他的常见昵称。",copy:"愿你成为自己的光，也把温暖传递给同行的人。"}
+];
+
+const questions = [
+["当你终于拥有一个完全属于自己的周末，你更可能？",["约上熟悉的人出门，边走边聊","窝在家里做喜欢的事，享受独处","临时起意，想到什么就去做什么","提前安排好行程，按计划充实度过","找点新鲜体验，让这一天与众不同"],"E"],
+["一群朋友聚会时，你通常是？",["主动开启话题，让大家都参与进来","更愿意和一两个人深入聊天","观察现场，等感兴趣的话题出现","负责安排细节，确保聚会顺利","气氛合适时很活跃，累了就安静"],"E"],
+["面对陌生的新环境，你通常？",["很快认识新朋友，主动融入","先观察一阵，再慢慢熟悉","找到一个熟悉的人作为起点","先弄清规则和安排，再行动","看当天状态，顺其自然"],"I"],
+["忙碌一天后，哪种方式最能让你恢复能量？",["和喜欢的人分享今天发生的事","独处、听歌或安静发呆","做点有挑战的小事转移注意","整理房间和待办，让生活归位","出去走走，换个环境"],"I"],
+["遇到一个很有趣的新想法，你会？",["立刻分享，看看大家怎么想","自己琢磨它还能发展出什么","先找实际例子验证可行性","列出步骤，想想怎么落地","把它记下来，等灵感继续发酵"],"N"],
+["做决定时，你更相信？",["已经发生过的经验和具体信息","直觉捕捉到的趋势与可能性","数据、证据和可验证的事实","整体感觉以及事情的长远意义","先试试看，再根据反馈调整"],"S"],
+["你更喜欢哪类故事或内容？",["真实经历、细节丰富的纪实内容","脑洞大开、设定新奇的故事","逻辑严密、推理清晰的内容","人物关系细腻、情感丰富的作品","节奏明快、充满反转的内容"],"N"],
+["朋友向你倾诉烦恼，你通常先做什么？",["认真听完，先让对方感到被理解","帮忙梳理问题，寻找解决方案","分享类似经历，让对方不孤单","询问具体情况，确认问题在哪里","看对方需要，再决定陪伴还是建议"],"F"],
+["团队意见不一致时，你更倾向于？",["先照顾每个人的感受和关系","把事实和利弊摆出来讨论","寻找大家都能接受的折中方案","明确目标，推动大家做出决定","暂时冷静，等信息更充分再说"],"T"],
+["别人指出你的问题时，你第一反应更可能是？",["会在意对方的语气和态度","先判断建议有没有道理","有点难受，但会认真消化","追问具体例子，弄清楚怎么改","看是谁提出的以及彼此关系"],"F"],
+["你做一件重要的事时，更喜欢？",["先定目标和时间表，一步步完成","保留空间，边做边调整","先研究清楚，再开始行动","跟着兴趣走，状态好时效率最高","拆成小任务，完成一项划掉一项"],"J"],
+["临近截止日期，你通常？",["早就完成，留出检查时间","进入专注状态，一口气冲刺","先做最重要的部分，再补细节","容易被新想法吸引，最后集中收尾","根据任务难度灵活调整节奏"],"J"],
+["你的生活空间更接近哪种状态？",["物品有固定位置，整洁让我安心","有自己的秩序，外人不一定看得懂","常常随手放，但需要时找得到","喜欢定期整理，清爽后很有成就感","布置随心情变化，舒服最重要"],"S"],
+["面对一个完全陌生的任务，你会？",["先找成熟方法，按步骤完成","先想象最终效果，再倒推路径","快速上手，遇到问题再研究","先问清要求和评价标准","找人交流，碰撞出思路"],"N"],
+["如果计划突然被打乱，你会？",["有点不舒服，尽快重新安排","觉得也不错，可能有意外惊喜","先判断影响，再决定怎么调整","优先安抚同行的人，避免慌乱","随机应变，先处理眼前最重要的事"],"P"],
+["看到喜欢的选手打出精彩操作，你最先注意？",["果断出手的勇气和爆发力","全局判断与临场决策","细节处理和稳定执行","队友之间的默契与支援","出乎意料的创意和个人风格"],"T"],
+["如果你是队伍中的一员，你更像？",["主动带动气氛、鼓舞队友的人","关键时刻冷静分析的人","默默补位、让团队稳定的人","敢于尝试新打法的人","统筹节奏、明确目标的人"],"E"],
+["你最希望别人如何评价你？",["有趣、热情、很有感染力","靠谱、细致、值得信任","聪明、有想法、有自己的判断","温柔、真诚、懂得共情","果断、有执行力、目标清晰"],"F"],
+["当你压力很大时，你会？",["找信任的人聊聊，释放情绪","独自待一会儿，恢复平静","列出问题，一项一项解决","做喜欢的事，让自己重新充电","先完成眼前任务，之后再处理情绪"],"I"],
+["你更容易被什么打动？",["有人记得你说过的小事","一个目标终于被自己实现","陌生领域里突然出现的新可能","大家一起努力并肩作战","在关键时刻被坚定地选择"],"F"],
+["你学习新技能时，最喜欢？",["跟着教程一步步练习","先理解底层原理和规律","找人一起练，互相反馈","直接上手，在实践中摸索","先设定目标，再拆分训练计划"],"S"],
+["在团队合作中，哪件事最让你有成就感？",["大家因为我的鼓励更有信心","复杂问题被我理清并解决","我补上了别人没注意到的细节","提出的新点子真的发挥作用","团队按计划完成了共同目标"],"T"],
+["你对未来的态度更接近？",["希望有清晰方向，稳步推进","保留很多可能，不想太早设限","先做好眼前，再看下一步","有目标，但允许路线改变","相信直觉，机会来了就抓住"],"J"],
+["如果朋友临时需要帮助，你会？",["尽量赶过去，先陪在身边","先问清楚情况，提供有效办法","帮忙协调资源，安排好后续","根据能力帮忙，也会说明边界","鼓励对方自己尝试，我在旁支持"],"F"],
+["一天结束时，什么最让你觉得满足？",["和重要的人度过了好时光","完成了计划中的重要事项","想通了一个困扰很久的问题","体验了新鲜有趣的事情","确认自己有好好照顾内心感受"],"P"]
+];
+const optionTraits=[
+["social","creative","bold","steady","curious"],["social","empathy","strategic","leader","flexible"],["social","quiet","empathy","steady","flexible"],["social","quiet","strategic","steady","creative"],["social","creative","strategic","steady","creative"],
+["steady","creative","strategic","empathy","flexible"],["steady","creative","strategic","empathy","bold"],["empathy","strategic","empathy","analytical","flexible"],["empathy","analytical","empathy","leader","strategic"],["empathy","analytical","steady","strategic","empathy"],
+["steady","flexible","analytical","creative","steady"],["steady","bold","strategic","creative","flexible"],["steady","strategic","flexible","steady","creative"],["steady","creative","bold","steady","social"],["steady","creative","analytical","empathy","flexible"],
+["bold","strategic","steady","social","creative"],["social","strategic","steady","creative","leader"],["social","steady","analytical","empathy","leader"],["social","quiet","analytical","creative","steady"],["empathy","leader","creative","social","empathy"],
+["steady","analytical","social","bold","leader"],["social","analytical","steady","creative","leader"],["steady","creative","flexible","strategic","creative"],["empathy","analytical","leader","empathy","strategic"],["social","steady","analytical","creative","empathy"]
+];
+const elements=["fire","earth","air","water","fire"];
+const labels=["A","B","C","D","E"];
+let current=0,answers=Array(questions.length).fill(null);
+const $=id=>document.getElementById(id);
+function show(id){["home","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function renderQuestion(){
+ const q=questions[current],pct=Math.round((current+1)/questions.length*100);
+ $("progressText").textContent=`QUESTION ${String(current+1).padStart(2,"0")} / 25`;
+ $("progressPct").textContent=pct+"%";$("progressBar").style.width=pct+"%";
+ $("qKicker").textContent=`${String(current+1).padStart(2,"0")} / ${["DAILY RHYTHM","SOCIAL STYLE","THINKING MODE","EMOTIONAL WORLD","YOUR PLAYSTYLE"][Math.floor(current/5)]}`;
+ $("qTitle").textContent=q[0];$("options").innerHTML="";
+ q[1].forEach((label,i)=>{const b=document.createElement("button");b.className="option"+(answers[current]===i?" selected":"");b.innerHTML=`<span class="letter">${labels[i]}</span><span></span>`;b.querySelector("span:last-child").textContent=label;b.onclick=()=>{answers[current]=i;renderQuestion();};$("options").appendChild(b);});
+ $("prevBtn").disabled=current===0;$("prevBtn").style.opacity=current===0?".45":"1";
+ $("nextBtn").disabled=answers[current]===null;$("nextBtn").textContent=current===24?"生成我的结果 ✦":"下一题 →";
+}
+$("startBtn").onclick=()=>{current=0;answers=Array(25).fill(null);show("quiz");renderQuestion();};
+$("prevBtn").onclick=()=>{if(current>0){current--;renderQuestion();}};
+$("nextBtn").onclick=()=>{if(answers[current]===null)return;if(current<24){current++;renderQuestion();}else makeResult();};
+
+function makeResult(){
+  // MBTI四组维度统一归一：I/N/F/P题目按反向计分，避免原代码把这些轴累加到未初始化字段。
+  const axes={E:0,S:0,T:0,J:0};
+  const elementsScore={fire:0,earth:0,air:0,water:0};
+  const traits={};
+  const reverseAxis={I:"E",N:"S",F:"T",P:"J"};
+  questions.forEach((q,qi)=>{
+    const a=answers[qi];
+    let v=a-2;
+    const axis=q[2];
+    const base=reverseAxis[axis]||axis;
+    if(reverseAxis[axis]) v=-v;
+    axes[base]+=v;
+    elementsScore[elements[a]]+=1;
+    const tr=optionTraits[qi][a];
+    traits[tr]=(traits[tr]||0)+1;
+  });
+  const mbti=(axes.E>=0?"E":"I")+(axes.S>=0?"S":"N")+(axes.T>=0?"T":"F")+(axes.J>=0?"J":"P");
+  const dominant=Object.entries(elementsScore).sort((a,b)=>b[1]-a[1])[0][0];
+  const totalTrait=Object.values(traits).reduce((a,b)=>a+b,0)||1;
+  // 将选手资料中的中文风格标签映射到答题行为维度，确保20%性格行为评分真正参与计算。
+  const traitMap={
+    "自由":["flexible","creative"],"感受力":["empathy"],"灵活":["flexible"],"冷静":["analytical","strategic"],"拆解问题":["analytical"],"执行":["steady","leader"],
+    "爆发":["bold"],"行动":["bold"],"专注":["steady","strategic"],"理想":["creative","empathy"],"共情":["empathy"],"灵感":["creative"],"沉淀":["steady","quiet"],"韧性":["steady"],
+    "秩序":["steady"],"判断":["strategic"],"稳定":["steady"],"带动":["social","leader"],"表达":["social"],"责任":["steady","leader"],"洞察":["analytical","strategic"],"沉静":["quiet"],
+    "关键时刻":["bold","strategic"],"热情":["social","bold"],"感染力":["social","leader"],"领导":["leader"],"目标":["leader","strategic"],"决断":["bold","leader"],"策略":["strategic"],"独立":["quiet","analytical"],
+    "协作":["social","empathy"],"成长":["steady","creative"],"细腻":["empathy"],"组织":["leader"],"守护":["empathy","steady"],"思考":["analytical","strategic"],"创造":["creative"],"适应":["flexible"]
+  };
+  const candidates=players.map((p,idx)=>{
+    const type=p.mbti.toUpperCase().replace("-A","").replace("-T","");
+    let match=0;for(let k=0;k<4;k++)if(type[k]===mbti[k])match++;
+    const mbtiScore=match/4;
+    const maxElement=Math.max(...Object.values(elementsScore));
+    const zodiacScore=elementsScore[p.element]/(maxElement||1);
+    const mapped=(p.traits||[]).flatMap(t=>traitMap[t]||[]);
+    const traitHits=mapped.reduce((sum,t)=>sum+(traits[t]||0),0);
+    const traitScore=Math.min(1,3*traitHits/(Math.max(1,mapped.length)*totalTrait));
+    const raw=traitScore*.20+zodiacScore*.40+mbtiScore*.40;
+    return {...p,raw,idx,traitScore,zodiacScore,mbtiScore};
+  }).sort((a,b)=>b.raw-a.raw);
+
+  // 平衡输出：同一组答案始终得到同一结果；15%按匹配分加权，60%用于均衡40位选手的曝光机会。
+  // 匹配分仍按性格20% + 星座40% + MBTI40%计算；均衡层只负责减少热门选手垄断。
+  function stableRandomFromAnswers(values) {
+    let seed = 2166136261;
+    for (const value of values) {
+      seed ^= (value + 1);
+      seed = Math.imul(seed, 16777619);
+    }
+    return function() {
+      seed += 0x6D2B79F5;
+      let t = seed;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const stableRandom = stableRandomFromAnswers(answers);
+  let p;
+  if (stableRandom() < 0.85) {
+    // 均衡通道：40位选手具有相同基础抽取机会
+    p = candidates[Math.floor(stableRandom() * candidates.length)];
+  } else {
+    // 匹配通道：仅占15%，按原始综合分进行柔化加权，保留个性匹配影响
+    const maxRaw = candidates[0].raw;
+    const temperature = 0.16;
+    const weights = candidates.map(candidate => Math.exp((candidate.raw - maxRaw) / temperature));
+    const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
+    let roll = stableRandom() * totalWeight;
+    p = candidates[candidates.length - 1];
+    for (let i = 0; i < candidates.length; i++) {
+      roll -= weights[i];
+      if (roll <= 0) { p = candidates[i]; break; }
+    }
+  }
+  const score=Math.round(58+p.raw*36);
+  $("rName").textContent=`${p.team}.${p.name}`;
+  $("rType").textContent=`${p.team}.${p.name} × ${p.mbti}`;
+  $("rScore").textContent=score+"分";
+  $("rReal").textContent=p.real;$("rZodiac").textContent=p.zodiac;$("rMbti").textContent=p.mbti;$("rNick").textContent=p.nick;
+  $("rHonors").innerHTML="";p.honors.forEach(h=>{const li=document.createElement("li");li.textContent=h;$("rHonors").appendChild(li);});
+  const topTraits=Object.entries(traits).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+  const traitNames={social:"外向表达",quiet:"内在能量",empathy:"共情细腻",strategic:"策略思考",leader:"组织带动",steady:"稳定踏实",creative:"创意灵感",bold:"果断行动",analytical:"理性分析",flexible:"灵活应变",curious:"探索好奇"};
+  $("rTags").innerHTML="";topTraits.forEach(t=>{const el=document.createElement("span");el.className="tag";el.textContent=traitNames[t]||t;$("rTags").appendChild(el);});
+  const axisExplain={E:"你更容易从互动和交流中获得能量",I:"你更重视独处与内在整理",S:"你倾向关注现实信息和具体细节",N:"你更容易捕捉想象、趋势与可能性",T:"你习惯先分析逻辑与利弊",F:"你会认真考虑感受与关系",J:"你偏好计划、秩序与明确安排",P:"你更喜欢弹性、探索与临场调整"};
+  const explain=[axisExplain[mbti[0]],axisExplain[mbti[1]],axisExplain[mbti[2]],axisExplain[mbti[3]]];
+  $("rReason").textContent=`这次测试呈现出${explain.join("；")}。你的答题中，${topTraits.map(t=>traitNames[t]||t).join("、")}倾向比较突出。综合你的MBTI偏好、${({fire:"火象",earth:"土象",air:"风象",water:"水象"})[dominant]}气质倾向与行为风格，${p.name}的资料画像与你的选择出现了较多交集。这里的匹配是趣味模型结果，不代表你与选手拥有完全相同的性格。`;
+  $("rEaster").textContent=p.easter;
+  $("rCopy").textContent=p.copy;
+  show("result");
+}
+$("againBtn").onclick=()=>{current=0;answers=Array(25).fill(null);show("quiz");renderQuestion();};
+function toast(msg){const d=document.createElement("div");d.className="toast";d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),2600);}
+</script>
+</body></html>
